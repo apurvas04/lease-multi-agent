@@ -1,0 +1,39 @@
+{
+  "run_id": "31bcc5f0",
+  "input": "Show me the pet policy for lease L-1010.",
+  "events": [
+    {
+      "t": 3.332,
+      "kind": "llm_call",
+      "step": 0,
+      "model": "openai/gpt-oss-20b",
+      "finish_reason": "tool_calls",
+      "input_tokens": 492,
+      "output_tokens": 74
+    },
+    {
+      "t": 3.34,
+      "kind": "tool_call",
+      "name": "search_clauses",
+      "arguments": {
+        "clause_type": "pet",
+        "lease_id": "L-1010"
+      },
+      "result": "{\"results\": [{\"clause_type\": \"pet\", \"text\": \"Pets are allowed only with written landlord approval and a deposit of 10000.\"}]}"
+    },
+    {
+      "t": 8.391,
+      "kind": "llm_call",
+      "step": 1,
+      "model": "openai/gpt-oss-20b",
+      "finish_reason": "stop",
+      "input_tokens": 564,
+      "output_tokens": 55
+    },
+    {
+      "t": 8.391,
+      "kind": "final",
+      "answer": "**Pet Clause (Lease L-1010):**  \n*\u201cPets are allowed only with written landlord approval and a deposit of 10000.\u201d*"
+    }
+  ]
+}

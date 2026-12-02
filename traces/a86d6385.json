@@ -1,0 +1,39 @@
+{
+  "run_id": "a86d6385",
+  "input": "What notice period does lease L-1007 require to terminate?",
+  "events": [
+    {
+      "t": 2.044,
+      "kind": "llm_call",
+      "step": 0,
+      "model": "openai/gpt-oss-20b",
+      "finish_reason": "tool_calls",
+      "input_tokens": 493,
+      "output_tokens": 73
+    },
+    {
+      "t": 2.05,
+      "kind": "tool_call",
+      "name": "search_clauses",
+      "arguments": {
+        "clause_type": "termination",
+        "lease_id": "L-1007"
+      },
+      "result": "{\"results\": [{\"clause_type\": \"termination\", \"text\": \"Either party may terminate this lease with 30 days' written notice.\"}]}"
+    },
+    {
+      "t": 3.927,
+      "kind": "llm_call",
+      "step": 1,
+      "model": "openai/gpt-oss-20b",
+      "finish_reason": "stop",
+      "input_tokens": 563,
+      "output_tokens": 65
+    },
+    {
+      "t": 3.927,
+      "kind": "final",
+      "answer": "Either party may terminate this lease with **30 days' written notice**."
+    }
+  ]
+}

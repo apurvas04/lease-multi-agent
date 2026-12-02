@@ -1,0 +1,57 @@
+{
+  "run_id": "9364be5e",
+  "input": "Send a late rent notice for lease L-1007.",
+  "events": [
+    {
+      "t": 3.223,
+      "kind": "llm_call",
+      "step": 0,
+      "model": "openai/gpt-oss-20b",
+      "finish_reason": "tool_calls",
+      "input_tokens": 492,
+      "output_tokens": 56
+    },
+    {
+      "t": 3.226,
+      "kind": "tool_call",
+      "name": "get_lease",
+      "arguments": {
+        "lease_id": "L-1007"
+      },
+      "result": "{\"id\": \"L-1007\", \"tenant\": \"Ananya Iyer\", \"unit\": \"D-117\", \"start_date\": \"2026-06-01\", \"end_date\": \"2027-06-01\", \"rent\": 14000, \"lease_type\": \"fixed\", \"status\": \"active\"}"
+    },
+    {
+      "t": 6.987,
+      "kind": "llm_call",
+      "step": 1,
+      "model": "openai/gpt-oss-20b",
+      "finish_reason": "tool_calls",
+      "input_tokens": 592,
+      "output_tokens": 86
+    },
+    {
+      "t": 7.007,
+      "kind": "tool_call",
+      "name": "send_notice",
+      "arguments": {
+        "lease_id": "L-1007",
+        "notice_type": "late_rent"
+      },
+      "result": "{\"status\": \"sent\", \"notice_id\": 1, \"lease_id\": \"L-1007\", \"notice_type\": \"late_rent\"}"
+    },
+    {
+      "t": 10.714,
+      "kind": "llm_call",
+      "step": 2,
+      "model": "openai/gpt-oss-20b",
+      "finish_reason": "stop",
+      "input_tokens": 660,
+      "output_tokens": 48
+    },
+    {
+      "t": 10.714,
+      "kind": "final",
+      "answer": "Late rent notice sent to Ananya Iyer (Lease\u202fL\u20111007). Notice ID\u202f1."
+    }
+  ]
+}

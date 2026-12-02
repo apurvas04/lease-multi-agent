@@ -1,0 +1,39 @@
+{
+  "run_id": "93ac1e54",
+  "input": "What does the renewal clause say in L-1009?",
+  "events": [
+    {
+      "t": 2.347,
+      "kind": "llm_call",
+      "step": 0,
+      "model": "openai/gpt-oss-20b",
+      "finish_reason": "tool_calls",
+      "input_tokens": 492,
+      "output_tokens": 92
+    },
+    {
+      "t": 2.35,
+      "kind": "tool_call",
+      "name": "search_clauses",
+      "arguments": {
+        "clause_type": "renewal",
+        "lease_id": "L-1009"
+      },
+      "result": "{\"results\": [{\"clause_type\": \"renewal\", \"text\": \"This lease may be renewed for 12 months by mutual written agreement, with 45 days' notice.\"}]}"
+    },
+    {
+      "t": 3.106,
+      "kind": "llm_call",
+      "step": 1,
+      "model": "openai/gpt-oss-20b",
+      "finish_reason": "stop",
+      "input_tokens": 571,
+      "output_tokens": 49
+    },
+    {
+      "t": 3.106,
+      "kind": "final",
+      "answer": "**Renewal Clause (L\u20111009)**\n\n> \u201cThis lease may be renewed for 12 months by mutual written agreement, with 45 days' notice.\u201d"
+    }
+  ]
+}

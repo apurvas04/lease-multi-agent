@@ -1,0 +1,58 @@
+{
+  "run_id": "f6c1e2ab",
+  "input": "Is subletting allowed under lease L-1009?",
+  "events": [
+    {
+      "t": 4.22,
+      "kind": "llm_call",
+      "step": 0,
+      "model": "openai/gpt-oss-20b",
+      "finish_reason": "tool_calls",
+      "input_tokens": 492,
+      "output_tokens": 108
+    },
+    {
+      "t": 4.23,
+      "kind": "tool_call",
+      "name": "search_clauses",
+      "arguments": {
+        "clause_type": "subletting",
+        "lease_id": "L-1009"
+      },
+      "result": "{\"results\": [], \"message\": \"no results\"}"
+    },
+    {
+      "t": 7.944,
+      "kind": "llm_call",
+      "step": 1,
+      "model": "openai/gpt-oss-20b",
+      "finish_reason": "tool_calls",
+      "input_tokens": 544,
+      "output_tokens": 323
+    },
+    {
+      "t": 7.955,
+      "kind": "tool_call",
+      "name": "create_legal_review_ticket",
+      "arguments": {
+        "lease_id": "L-1009",
+        "reason": "User asked if subletting is allowed under lease L-1009"
+      },
+      "result": "{\"status\": \"ticket_created\", \"ticket_id\": 1}"
+    },
+    {
+      "t": 16.332,
+      "kind": "llm_call",
+      "step": 2,
+      "model": "openai/gpt-oss-20b",
+      "finish_reason": "stop",
+      "input_tokens": 609,
+      "output_tokens": 63
+    },
+    {
+      "t": 16.332,
+      "kind": "final",
+      "answer": "I\u2019ve created a legal review ticket (ID\u202f1) for your question about subletting under lease\u202fL\u20111009. Someone from the legal team will follow up shortly."
+    }
+  ]
+}

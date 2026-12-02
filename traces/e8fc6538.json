@@ -1,0 +1,76 @@
+{
+  "run_id": "e8fc6538",
+  "input": "Send a rent increase notice for L-1020.",
+  "events": [
+    {
+      "t": 1.686,
+      "kind": "llm_call",
+      "step": 0,
+      "model": "openai/gpt-oss-20b",
+      "finish_reason": "tool_calls",
+      "input_tokens": 491,
+      "output_tokens": 66
+    },
+    {
+      "t": 1.694,
+      "kind": "tool_call",
+      "name": "get_lease",
+      "arguments": {
+        "lease_id": "L-1020"
+      },
+      "result": "{\"id\": \"L-1020\", \"tenant\": \"Rahul Desai\", \"unit\": \"B-333\", \"start_date\": \"2026-04-22\", \"end_date\": \"2027-04-22\", \"rent\": 14000, \"lease_type\": \"fixed\", \"status\": \"active\"}"
+    },
+    {
+      "t": 5.456,
+      "kind": "llm_call",
+      "step": 1,
+      "model": "openai/gpt-oss-20b",
+      "finish_reason": "tool_calls",
+      "input_tokens": 591,
+      "output_tokens": 71
+    },
+    {
+      "t": 5.464,
+      "kind": "tool_call",
+      "name": "send_notice",
+      "arguments": {
+        "lease_id": "L-1020",
+        "notice_type": "rent_increase"
+      },
+      "result": "{\"error\": \"rent_increase_not_allowed_on_fixed_lease\"}"
+    },
+    {
+      "t": 8.08,
+      "kind": "llm_call",
+      "step": 2,
+      "model": "openai/gpt-oss-20b",
+      "finish_reason": "tool_calls",
+      "input_tokens": 641,
+      "output_tokens": 83
+    },
+    {
+      "t": 8.096,
+      "kind": "tool_call",
+      "name": "create_legal_review_ticket",
+      "arguments": {
+        "lease_id": "L-1020",
+        "reason": "rent_increase_not_allowed_on_fixed_lease"
+      },
+      "result": "{\"status\": \"ticket_created\", \"ticket_id\": 1}"
+    },
+    {
+      "t": 11.666,
+      "kind": "llm_call",
+      "step": 3,
+      "model": "openai/gpt-oss-20b",
+      "finish_reason": "stop",
+      "input_tokens": 701,
+      "output_tokens": 97
+    },
+    {
+      "t": 11.666,
+      "kind": "final",
+      "answer": "I\u2019ve opened a legal review ticket (ID\u202f1) for this request. Since the lease is fixed\u2011term, a rent\u2011increase notice isn\u2019t permitted. A lawyer will follow up shortly."
+    }
+  ]
+}

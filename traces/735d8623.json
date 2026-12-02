@@ -1,0 +1,58 @@
+{
+  "run_id": "735d8623",
+  "input": "What is the termination notice period in lease L-1005?",
+  "events": [
+    {
+      "t": 0.878,
+      "kind": "llm_call",
+      "step": 0,
+      "model": "openai/gpt-oss-20b",
+      "finish_reason": "tool_calls",
+      "input_tokens": 493,
+      "output_tokens": 62
+    },
+    {
+      "t": 0.886,
+      "kind": "tool_call",
+      "name": "search_clauses",
+      "arguments": {
+        "clause_type": "termination",
+        "lease_id": "L-1005"
+      },
+      "result": "{\"results\": [{\"clause_type\": \"termination\", \"text\": \"Either party may terminate this lease with 30 days' written notice.\"}, {\"clause_type\": \"termination\", \"text\": \"Either party may terminate this lease with 60 days' written notice.\"}]}"
+    },
+    {
+      "t": 1.352,
+      "kind": "llm_call",
+      "step": 1,
+      "model": "openai/gpt-oss-20b",
+      "finish_reason": "tool_calls",
+      "input_tokens": 590,
+      "output_tokens": 163
+    },
+    {
+      "t": 1.372,
+      "kind": "tool_call",
+      "name": "create_legal_review_ticket",
+      "arguments": {
+        "lease_id": "L-1005",
+        "reason": "Conflicting termination notice clauses found."
+      },
+      "result": "{\"status\": \"ticket_created\", \"ticket_id\": 1}"
+    },
+    {
+      "t": 7.08,
+      "kind": "llm_call",
+      "step": 2,
+      "model": "openai/gpt-oss-20b",
+      "finish_reason": "stop",
+      "input_tokens": 648,
+      "output_tokens": 102
+    },
+    {
+      "t": 7.08,
+      "kind": "final",
+      "answer": "I\u2019ve found two conflicting termination clauses in lease L\u20111005. I\u2019ve opened a legal review ticket (ID\u202f1) so a lawyer can clarify the correct notice period. I\u2019ll let you know once we have the definitive answer."
+    }
+  ]
+}

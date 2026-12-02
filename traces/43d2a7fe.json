@@ -1,0 +1,76 @@
+{
+  "run_id": "43d2a7fe",
+  "input": "Send a rent increase notice for L-1002, then a notice of entry.",
+  "events": [
+    {
+      "t": 4.08,
+      "kind": "llm_call",
+      "step": 0,
+      "model": "openai/gpt-oss-20b",
+      "finish_reason": "tool_calls",
+      "input_tokens": 497,
+      "output_tokens": 447
+    },
+    {
+      "t": 4.087,
+      "kind": "tool_call",
+      "name": "get_lease",
+      "arguments": {
+        "lease_id": "L-1002"
+      },
+      "result": "{\"id\": \"L-1002\", \"tenant\": \"Arjun Rao\", \"unit\": \"A-102\", \"start_date\": \"2025-06-01\", \"end_date\": \"2026-05-31\", \"rent\": 22000, \"lease_type\": \"month_to_month\", \"status\": \"active\"}"
+    },
+    {
+      "t": 9.814,
+      "kind": "llm_call",
+      "step": 1,
+      "model": "openai/gpt-oss-20b",
+      "finish_reason": "tool_calls",
+      "input_tokens": 598,
+      "output_tokens": 222
+    },
+    {
+      "t": 9.822,
+      "kind": "tool_call",
+      "name": "send_notice",
+      "arguments": {
+        "lease_id": "L-1002",
+        "notice_type": "rent_increase"
+      },
+      "result": "{\"status\": \"sent\", \"notice_id\": 1, \"lease_id\": \"L-1002\", \"notice_type\": \"rent_increase\"}"
+    },
+    {
+      "t": 14.711,
+      "kind": "llm_call",
+      "step": 2,
+      "model": "openai/gpt-oss-20b",
+      "finish_reason": "tool_calls",
+      "input_tokens": 666,
+      "output_tokens": 108
+    },
+    {
+      "t": 14.752,
+      "kind": "tool_call",
+      "name": "send_notice",
+      "arguments": {
+        "lease_id": "L-1002",
+        "notice_type": "notice_of_entry"
+      },
+      "result": "{\"status\": \"sent\", \"notice_id\": 2, \"lease_id\": \"L-1002\", \"notice_type\": \"notice_of_entry\"}"
+    },
+    {
+      "t": 18.805,
+      "kind": "llm_call",
+      "step": 3,
+      "model": "openai/gpt-oss-20b",
+      "finish_reason": "stop",
+      "input_tokens": 734,
+      "output_tokens": 199
+    },
+    {
+      "t": 18.805,
+      "kind": "final",
+      "answer": "\u2705 Rent increase notice (Notice ID\u202f1) sent for lease\u202fL\u20111002.  \n\u2705 Notice of entry (Notice ID\u202f2) sent for lease\u202fL\u20111002."
+    }
+  ]
+}

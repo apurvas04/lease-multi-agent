@@ -1,0 +1,39 @@
+{
+  "run_id": "f39a9495",
+  "input": "Can I break the lease of L-1006 without penalty?",
+  "events": [
+    {
+      "t": 0.854,
+      "kind": "llm_call",
+      "step": 0,
+      "model": "openai/gpt-oss-20b",
+      "finish_reason": "tool_calls",
+      "input_tokens": 493,
+      "output_tokens": 232
+    },
+    {
+      "t": 0.869,
+      "kind": "tool_call",
+      "name": "create_legal_review_ticket",
+      "arguments": {
+        "lease_id": "L-1006",
+        "reason": "User asks about breaking lease without penalty."
+      },
+      "result": "{\"status\": \"ticket_created\", \"ticket_id\": 1}"
+    },
+    {
+      "t": 6.923,
+      "kind": "llm_call",
+      "step": 1,
+      "model": "openai/gpt-oss-20b",
+      "finish_reason": "stop",
+      "input_tokens": 552,
+      "output_tokens": 75
+    },
+    {
+      "t": 6.923,
+      "kind": "final",
+      "answer": "I\u2019ve logged your request for a legal review (ticket #1). Someone from the team will follow up shortly."
+    }
+  ]
+}

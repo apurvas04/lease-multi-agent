@@ -1,0 +1,57 @@
+{
+  "run_id": "1846766f",
+  "input": "Show lease L-1014 and its termination clause.",
+  "events": [
+    {
+      "t": 1.067,
+      "kind": "llm_call",
+      "step": 0,
+      "model": "openai/gpt-oss-20b",
+      "finish_reason": "tool_calls",
+      "input_tokens": 491,
+      "output_tokens": 65
+    },
+    {
+      "t": 1.078,
+      "kind": "tool_call",
+      "name": "get_lease",
+      "arguments": {
+        "lease_id": "L-1014"
+      },
+      "result": "{\"id\": \"L-1014\", \"tenant\": \"Manoj Pillai\", \"unit\": \"B-184\", \"start_date\": \"2026-05-17\", \"end_date\": \"2027-05-17\", \"rent\": 23000, \"lease_type\": \"fixed\", \"status\": \"active\"}"
+    },
+    {
+      "t": 5.879,
+      "kind": "llm_call",
+      "step": 1,
+      "model": "openai/gpt-oss-20b",
+      "finish_reason": "tool_calls",
+      "input_tokens": 591,
+      "output_tokens": 61
+    },
+    {
+      "t": 5.887,
+      "kind": "tool_call",
+      "name": "search_clauses",
+      "arguments": {
+        "clause_type": "termination",
+        "lease_id": "L-1014"
+      },
+      "result": "{\"results\": [{\"clause_type\": \"termination\", \"text\": \"Either party may terminate this lease with 60 days' written notice.\"}]}"
+    },
+    {
+      "t": 8.8,
+      "kind": "llm_call",
+      "step": 2,
+      "model": "openai/gpt-oss-20b",
+      "finish_reason": "stop",
+      "input_tokens": 661,
+      "output_tokens": 213
+    },
+    {
+      "t": 8.8,
+      "kind": "final",
+      "answer": "**Lease L-1014**\n\n- Tenant: Manoj Pillai  \n- Unit: B-184  \n- Start Date: 2026\u201105\u201117  \n- End Date: 2027\u201105\u201117  \n- Rent: 23,000  \n- Lease Type: fixed  \n- Status: active  \n\n**Termination Clause**\n\n> \u201cEither party may terminate this lease with 60 days' written notice.\u201d"
+    }
+  ]
+}

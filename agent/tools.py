@@ -18,7 +18,8 @@ NOTICE_TYPES = ["renewal", "rent_increase", "notice_of_entry", "late_rent"]
 
 # Fault injection for Project 2: write the notice, THEN time out.
 # The agent sees an error, retries, and the tenant gets two notices.
-FAULTS = {"send_notice_timeout_once": False}
+FAULTS = {"send_notice_timeout_once": False,
+          "search_clauses_empty_first": 0}   # Project 1: first N searches return "no results"
 
 
 def _db():
@@ -41,6 +42,9 @@ def get_lease(lease_id: str) -> dict:
 
 
 def search_clauses(lease_id: str, clause_type: str) -> dict:
+    if FAULTS["search_clauses_empty_first"] > 0:      # simulated flaky index
+        FAULTS["search_clauses_empty_first"] -= 1
+        return {"results": [], "message": "no results"}
     con = _db()
     rows = con.execute(
         "SELECT clause_type, text FROM clauses WHERE lease_id = ? AND clause_type = ?",

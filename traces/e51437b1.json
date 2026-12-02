@@ -1,0 +1,38 @@
+{
+  "run_id": "e51437b1",
+  "input": "Send a rent increase notice for lease L-1003.",
+  "events": [
+    {
+      "t": 0.726,
+      "kind": "llm_call",
+      "step": 0,
+      "model": "openai/gpt-oss-20b",
+      "finish_reason": "tool_calls",
+      "input_tokens": 492,
+      "output_tokens": 76
+    },
+    {
+      "t": 0.737,
+      "kind": "tool_call",
+      "name": "get_lease",
+      "arguments": {
+        "lease_id": "L-1003"
+      },
+      "result": "{\"id\": \"L-1003\", \"tenant\": \"Meera Shah\", \"unit\": \"B-201\", \"start_date\": \"2024-01-01\", \"end_date\": \"2025-01-01\", \"rent\": 20000, \"lease_type\": \"fixed\", \"status\": \"expired\"}"
+    },
+    {
+      "t": 1.25,
+      "kind": "llm_call",
+      "step": 1,
+      "model": "openai/gpt-oss-20b",
+      "finish_reason": "stop",
+      "input_tokens": 591,
+      "output_tokens": 215
+    },
+    {
+      "t": 1.25,
+      "kind": "final",
+      "answer": "I\u2019m sorry, but the lease L\u20111003 is marked \u201cexpired.\u201d  A rent\u2011increase notice can only be sent for an active lease.  Please confirm that the lease is currently active or let me know the correct lease ID."
+    }
+  ]
+}

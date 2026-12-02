@@ -1,0 +1,57 @@
+{
+  "run_id": "5caeb8bc",
+  "input": "How much notice must the landlord give before entering the unit in L-1008?",
+  "events": [
+    {
+      "t": 0.912,
+      "kind": "llm_call",
+      "step": 0,
+      "model": "openai/gpt-oss-20b",
+      "finish_reason": "tool_calls",
+      "input_tokens": 497,
+      "output_tokens": 120
+    },
+    {
+      "t": 0.919,
+      "kind": "tool_call",
+      "name": "get_lease",
+      "arguments": {
+        "lease_id": "L-1008"
+      },
+      "result": "{\"id\": \"L-1008\", \"tenant\": \"Vikram Singh\", \"unit\": \"B-380\", \"start_date\": \"2026-05-24\", \"end_date\": \"2027-05-24\", \"rent\": 23000, \"lease_type\": \"fixed\", \"status\": \"active\"}"
+    },
+    {
+      "t": 8.099,
+      "kind": "llm_call",
+      "step": 1,
+      "model": "openai/gpt-oss-20b",
+      "finish_reason": "tool_calls",
+      "input_tokens": 597,
+      "output_tokens": 48
+    },
+    {
+      "t": 8.106,
+      "kind": "tool_call",
+      "name": "search_clauses",
+      "arguments": {
+        "clause_type": "entry",
+        "lease_id": "L-1008"
+      },
+      "result": "{\"results\": [{\"clause_type\": \"entry\", \"text\": \"Landlord may enter the unit with 48 hours' notice for repairs or inspection.\"}]}"
+    },
+    {
+      "t": 11.06,
+      "kind": "llm_call",
+      "step": 2,
+      "model": "openai/gpt-oss-20b",
+      "finish_reason": "stop",
+      "input_tokens": 670,
+      "output_tokens": 79
+    },
+    {
+      "t": 11.06,
+      "kind": "final",
+      "answer": "**Clause Text:**\n\n\u201cLandlord may enter the unit with 48 hours' notice for repairs or inspection.\u201d"
+    }
+  ]
+}

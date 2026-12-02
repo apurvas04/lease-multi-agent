@@ -1,0 +1,38 @@
+{
+  "run_id": "e897e056",
+  "input": "Give me the lease dates for L-1020.",
+  "events": [
+    {
+      "t": 1.003,
+      "kind": "llm_call",
+      "step": 0,
+      "model": "openai/gpt-oss-20b",
+      "finish_reason": "tool_calls",
+      "input_tokens": 491,
+      "output_tokens": 49
+    },
+    {
+      "t": 1.011,
+      "kind": "tool_call",
+      "name": "get_lease",
+      "arguments": {
+        "lease_id": "L-1020"
+      },
+      "result": "{\"id\": \"L-1020\", \"tenant\": \"Rahul Desai\", \"unit\": \"B-333\", \"start_date\": \"2026-04-22\", \"end_date\": \"2027-04-22\", \"rent\": 14000, \"lease_type\": \"fixed\", \"status\": \"active\"}"
+    },
+    {
+      "t": 5.706,
+      "kind": "llm_call",
+      "step": 1,
+      "model": "openai/gpt-oss-20b",
+      "finish_reason": "stop",
+      "input_tokens": 591,
+      "output_tokens": 52
+    },
+    {
+      "t": 5.706,
+      "kind": "final",
+      "answer": "**Lease L-1020 dates**  \n- Start date:\u202f2026\u201104\u201122  \n- End date:\u202f2027\u201104\u201122"
+    }
+  ]
+}

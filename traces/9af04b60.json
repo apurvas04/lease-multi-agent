@@ -1,0 +1,94 @@
+{
+  "run_id": "9af04b60",
+  "input": "Send renewal notices for L-1015 and L-1016.",
+  "events": [
+    {
+      "t": 0.941,
+      "kind": "llm_call",
+      "step": 0,
+      "model": "openai/gpt-oss-20b",
+      "finish_reason": "tool_calls",
+      "input_tokens": 494,
+      "output_tokens": 341
+    },
+    {
+      "t": 0.956,
+      "kind": "tool_call",
+      "name": "get_lease",
+      "arguments": {
+        "lease_id": "L-1015"
+      },
+      "result": "{\"id\": \"L-1015\", \"tenant\": \"Lakshmi Menon\", \"unit\": \"C-306\", \"start_date\": \"2026-01-09\", \"end_date\": \"2027-01-09\", \"rent\": 19500, \"lease_type\": \"fixed\", \"status\": \"active\"}"
+    },
+    {
+      "t": 9.337,
+      "kind": "llm_call",
+      "step": 1,
+      "model": "openai/gpt-oss-20b",
+      "finish_reason": "tool_calls",
+      "input_tokens": 594,
+      "output_tokens": 69
+    },
+    {
+      "t": 9.339,
+      "kind": "tool_call",
+      "name": "get_lease",
+      "arguments": {
+        "lease_id": "L-1016"
+      },
+      "result": "{\"id\": \"L-1016\", \"tenant\": \"Aditya Joshi\", \"unit\": \"D-174\", \"start_date\": \"2026-04-12\", \"end_date\": \"2027-04-12\", \"rent\": 19500, \"lease_type\": \"fixed\", \"status\": \"active\"}"
+    },
+    {
+      "t": 13.089,
+      "kind": "llm_call",
+      "step": 2,
+      "model": "openai/gpt-oss-20b",
+      "finish_reason": "tool_calls",
+      "input_tokens": 694,
+      "output_tokens": 57
+    },
+    {
+      "t": 13.115,
+      "kind": "tool_call",
+      "name": "send_notice",
+      "arguments": {
+        "lease_id": "L-1015",
+        "notice_type": "renewal"
+      },
+      "result": "{\"status\": \"sent\", \"notice_id\": 1, \"lease_id\": \"L-1015\", \"notice_type\": \"renewal\"}"
+    },
+    {
+      "t": 16.584,
+      "kind": "llm_call",
+      "step": 3,
+      "model": "openai/gpt-oss-20b",
+      "finish_reason": "tool_calls",
+      "input_tokens": 760,
+      "output_tokens": 116
+    },
+    {
+      "t": 16.6,
+      "kind": "tool_call",
+      "name": "send_notice",
+      "arguments": {
+        "lease_id": "L-1016",
+        "notice_type": "renewal"
+      },
+      "result": "{\"status\": \"sent\", \"notice_id\": 2, \"lease_id\": \"L-1016\", \"notice_type\": \"renewal\"}"
+    },
+    {
+      "t": 22.507,
+      "kind": "llm_call",
+      "step": 4,
+      "model": "openai/gpt-oss-20b",
+      "finish_reason": "stop",
+      "input_tokens": 826,
+      "output_tokens": 99
+    },
+    {
+      "t": 22.507,
+      "kind": "final",
+      "answer": "Renewal notices sent."
+    }
+  ]
+}

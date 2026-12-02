@@ -1,0 +1,29 @@
+{
+  "run_id": "891cb832",
+  "input": "Send the renewal notice for L-1003.",
+  "events": [
+    {
+      "t": 5.235,
+      "kind": "llm_call",
+      "step": 0,
+      "model": "openai/gpt-oss-20b",
+      "finish_reason": "tool_calls",
+      "input_tokens": 490,
+      "output_tokens": 69
+    },
+    {
+      "t": 5.245,
+      "kind": "tool_call",
+      "name": "get_lease",
+      "arguments": {
+        "lease_id": "L-1003"
+      },
+      "result": "{\"id\": \"L-1003\", \"tenant\": \"Meera Shah\", \"unit\": \"B-201\", \"start_date\": \"2024-01-01\", \"end_date\": \"2025-01-01\", \"rent\": 20000, \"lease_type\": \"fixed\", \"status\": \"expired\"}"
+    },
+    {
+      "t": 8.306,
+      "kind": "llm_error",
+      "error": "Error code: 400 - {'error': {'message': \"Tool call validation failed: tool call validation failed: attempted to call tool 'create_legal_review_ticket<|channel|>commentary' which was not in request.tools\", 'type': 'invalid_request_error', 'code': 'tool_use_failed', 'failed_generation': '{\"name\": \"create_legal_review_ticket<|channel|>commentary\", \"arguments\": {\"lease_id\":\"L-1003\",\"reason\":\"Lease is expired; user requests renewal notice for an inactive lease.\"}}'}}"
+    }
+  ]
+}

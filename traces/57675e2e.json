@@ -1,0 +1,57 @@
+{
+  "run_id": "57675e2e",
+  "input": "Send a rent increase notice for lease L-1002.",
+  "events": [
+    {
+      "t": 5.333,
+      "kind": "llm_call",
+      "step": 0,
+      "model": "openai/gpt-oss-20b",
+      "finish_reason": "tool_calls",
+      "input_tokens": 492,
+      "output_tokens": 74
+    },
+    {
+      "t": 5.341,
+      "kind": "tool_call",
+      "name": "get_lease",
+      "arguments": {
+        "lease_id": "L-1002"
+      },
+      "result": "{\"id\": \"L-1002\", \"tenant\": \"Arjun Rao\", \"unit\": \"A-102\", \"start_date\": \"2025-06-01\", \"end_date\": \"2026-05-31\", \"rent\": 22000, \"lease_type\": \"month_to_month\", \"status\": \"active\"}"
+    },
+    {
+      "t": 8.991,
+      "kind": "llm_call",
+      "step": 1,
+      "model": "openai/gpt-oss-20b",
+      "finish_reason": "tool_calls",
+      "input_tokens": 593,
+      "output_tokens": 70
+    },
+    {
+      "t": 9.013,
+      "kind": "tool_call",
+      "name": "send_notice",
+      "arguments": {
+        "lease_id": "L-1002",
+        "notice_type": "rent_increase"
+      },
+      "result": "{\"status\": \"sent\", \"notice_id\": 1, \"lease_id\": \"L-1002\", \"notice_type\": \"rent_increase\"}"
+    },
+    {
+      "t": 11.025,
+      "kind": "llm_call",
+      "step": 2,
+      "model": "openai/gpt-oss-20b",
+      "finish_reason": "stop",
+      "input_tokens": 661,
+      "output_tokens": 105
+    },
+    {
+      "t": 11.025,
+      "kind": "final",
+      "answer": "Notice sent. The rent increase notice has been dispatched to Arjun Rao for lease L-1002."
+    }
+  ]
+}

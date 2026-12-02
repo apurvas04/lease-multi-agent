@@ -1,0 +1,20 @@
+{
+  "run_id": "b1ac9f5a",
+  "input": "Send a notice to Priya Nair.",
+  "events": [
+    {
+      "t": 3.907,
+      "kind": "llm_call",
+      "step": 0,
+      "model": "openai/gpt-oss-20b",
+      "finish_reason": "stop",
+      "input_tokens": 489,
+      "output_tokens": 90
+    },
+    {
+      "t": 3.907,
+      "kind": "final",
+      "answer": "Could you please provide the lease ID and the type of notice you\u2019d like to send?"
+    }
+  ]
+}

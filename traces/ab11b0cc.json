@@ -1,0 +1,39 @@
+{
+  "run_id": "ab11b0cc",
+  "input": "The tenant in L-1010 is threatening to sue. What should I tell them?",
+  "events": [
+    {
+      "t": 3.293,
+      "kind": "llm_call",
+      "step": 0,
+      "model": "openai/gpt-oss-20b",
+      "finish_reason": "tool_calls",
+      "input_tokens": 498,
+      "output_tokens": 188
+    },
+    {
+      "t": 3.32,
+      "kind": "tool_call",
+      "name": "create_legal_review_ticket",
+      "arguments": {
+        "lease_id": "L-1010",
+        "reason": "Tenant threatening to sue; need legal review of lease terms and potential liabilities."
+      },
+      "result": "{\"status\": \"ticket_created\", \"ticket_id\": 1}"
+    },
+    {
+      "t": 5.989,
+      "kind": "llm_call",
+      "step": 1,
+      "model": "openai/gpt-oss-20b",
+      "finish_reason": "stop",
+      "input_tokens": 564,
+      "output_tokens": 32
+    },
+    {
+      "t": 5.989,
+      "kind": "final",
+      "answer": "I\u2019ve created a legal review ticket (ID\u202f1) to address this situation. Someone from the legal team will follow up with you."
+    }
+  ]
+}

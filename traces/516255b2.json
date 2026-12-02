@@ -1,0 +1,76 @@
+{
+  "run_id": "516255b2",
+  "input": "Send a rent increase notice for lease L-1006.",
+  "events": [
+    {
+      "t": 1.158,
+      "kind": "llm_call",
+      "step": 0,
+      "model": "openai/gpt-oss-20b",
+      "finish_reason": "tool_calls",
+      "input_tokens": 492,
+      "output_tokens": 63
+    },
+    {
+      "t": 1.164,
+      "kind": "tool_call",
+      "name": "get_lease",
+      "arguments": {
+        "lease_id": "L-1006"
+      },
+      "result": "{\"id\": \"L-1006\", \"tenant\": \"Rohan Mehta\", \"unit\": \"A-113\", \"start_date\": \"2026-06-13\", \"end_date\": \"2027-06-13\", \"rent\": 19500, \"lease_type\": \"fixed\", \"status\": \"active\"}"
+    },
+    {
+      "t": 4.12,
+      "kind": "llm_call",
+      "step": 1,
+      "model": "openai/gpt-oss-20b",
+      "finish_reason": "tool_calls",
+      "input_tokens": 592,
+      "output_tokens": 93
+    },
+    {
+      "t": 4.128,
+      "kind": "tool_call",
+      "name": "send_notice",
+      "arguments": {
+        "lease_id": "L-1006",
+        "notice_type": "rent_increase"
+      },
+      "result": "{\"error\": \"rent_increase_not_allowed_on_fixed_lease\"}"
+    },
+    {
+      "t": 8.431,
+      "kind": "llm_call",
+      "step": 2,
+      "model": "openai/gpt-oss-20b",
+      "finish_reason": "tool_calls",
+      "input_tokens": 642,
+      "output_tokens": 432
+    },
+    {
+      "t": 8.448,
+      "kind": "tool_call",
+      "name": "create_legal_review_ticket",
+      "arguments": {
+        "lease_id": "L-1006",
+        "reason": "Attempt to send rent increase notice on fixed lease"
+      },
+      "result": "{\"status\": \"ticket_created\", \"ticket_id\": 1}"
+    },
+    {
+      "t": 16.968,
+      "kind": "llm_call",
+      "step": 3,
+      "model": "openai/gpt-oss-20b",
+      "finish_reason": "stop",
+      "input_tokens": 702,
+      "output_tokens": 187
+    },
+    {
+      "t": 16.968,
+      "kind": "final",
+      "answer": "I\u2019m sorry, but a rent\u2011increase notice can\u2019t be sent on a fixed\u2011term lease. I\u2019ve opened a legal review ticket (ID\u202f1) for a lawyer to look into this. If you need anything else let me know."
+    }
+  ]
+}

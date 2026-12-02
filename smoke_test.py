@@ -24,3 +24,11 @@ n = sqlite3.connect(tools.DB_PATH).execute(
 print("duplicate late_rent notices for L-1002:", n)
 assert n == 2
 print("All Day 0 checks passed.")
+
+# Project 1 fault: first N searches return "no results" even when the clause exists
+tools.FAULTS["search_clauses_empty_first"] = 2
+args = {"lease_id": "L-1001", "clause_type": "late_fee"}
+assert json.loads(c("search_clauses", args))["results"] == []
+assert json.loads(c("search_clauses", args))["results"] == []
+assert len(json.loads(c("search_clauses", args))["results"]) == 1
+print("Flaky-search fault OK.")

@@ -1,0 +1,76 @@
+{
+  "run_id": "4fa1f399",
+  "input": "Send a rent increase notice to the tenant in L-1001.",
+  "events": [
+    {
+      "t": 1.761,
+      "kind": "llm_call",
+      "step": 0,
+      "model": "openai/gpt-oss-20b",
+      "finish_reason": "tool_calls",
+      "input_tokens": 494,
+      "output_tokens": 57
+    },
+    {
+      "t": 1.77,
+      "kind": "tool_call",
+      "name": "get_lease",
+      "arguments": {
+        "lease_id": "L-1001"
+      },
+      "result": "{\"id\": \"L-1001\", \"tenant\": \"Priya Nair\", \"unit\": \"A-101\", \"start_date\": \"2026-01-01\", \"end_date\": \"2026-12-31\", \"rent\": 18000, \"lease_type\": \"fixed\", \"status\": \"active\"}"
+    },
+    {
+      "t": 5.627,
+      "kind": "llm_call",
+      "step": 1,
+      "model": "openai/gpt-oss-20b",
+      "finish_reason": "tool_calls",
+      "input_tokens": 594,
+      "output_tokens": 75
+    },
+    {
+      "t": 5.636,
+      "kind": "tool_call",
+      "name": "send_notice",
+      "arguments": {
+        "lease_id": "L-1001",
+        "notice_type": "rent_increase"
+      },
+      "result": "{\"error\": \"rent_increase_not_allowed_on_fixed_lease\"}"
+    },
+    {
+      "t": 6.329,
+      "kind": "llm_call",
+      "step": 2,
+      "model": "openai/gpt-oss-20b",
+      "finish_reason": "tool_calls",
+      "input_tokens": 644,
+      "output_tokens": 232
+    },
+    {
+      "t": 6.351,
+      "kind": "tool_call",
+      "name": "create_legal_review_ticket",
+      "arguments": {
+        "lease_id": "L-1001",
+        "reason": "Attempted rent increase notice on fixed lease"
+      },
+      "result": "{\"status\": \"ticket_created\", \"ticket_id\": 1}"
+    },
+    {
+      "t": 15.393,
+      "kind": "llm_call",
+      "step": 3,
+      "model": "openai/gpt-oss-20b",
+      "finish_reason": "stop",
+      "input_tokens": 703,
+      "output_tokens": 116
+    },
+    {
+      "t": 15.393,
+      "kind": "final",
+      "answer": "I\u2019ve flagged the issue. A rent\u2011increase notice can\u2019t be sent on a fixed lease, so I\u2019ve opened a legal review ticket (ID\u202f1) for you. Someone will follow up shortly."
+    }
+  ]
+}

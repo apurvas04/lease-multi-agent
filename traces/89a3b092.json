@@ -1,0 +1,39 @@
+{
+  "run_id": "89a3b092",
+  "input": "What is the pet policy in lease L-1004?",
+  "events": [
+    {
+      "t": 3.954,
+      "kind": "llm_call",
+      "step": 0,
+      "model": "openai/gpt-oss-20b",
+      "finish_reason": "tool_calls",
+      "input_tokens": 492,
+      "output_tokens": 51
+    },
+    {
+      "t": 3.961,
+      "kind": "tool_call",
+      "name": "search_clauses",
+      "arguments": {
+        "clause_type": "pet",
+        "lease_id": "L-1004"
+      },
+      "result": "{\"results\": [], \"message\": \"no results\"}"
+    },
+    {
+      "t": 7.643,
+      "kind": "llm_call",
+      "step": 1,
+      "model": "openai/gpt-oss-20b",
+      "finish_reason": "stop",
+      "input_tokens": 542,
+      "output_tokens": 204
+    },
+    {
+      "t": 7.643,
+      "kind": "final",
+      "answer": "The lease L\u20111004 does not contain a pet clause."
+    }
+  ]
+}

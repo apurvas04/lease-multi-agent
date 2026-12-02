@@ -1,0 +1,76 @@
+{
+  "run_id": "6205d50f",
+  "input": "Look up the late fee clause for L-1011 and send a late rent notice.",
+  "events": [
+    {
+      "t": 4.198,
+      "kind": "llm_call",
+      "step": 0,
+      "model": "openai/gpt-oss-20b",
+      "finish_reason": "tool_calls",
+      "input_tokens": 498,
+      "output_tokens": 365
+    },
+    {
+      "t": 4.206,
+      "kind": "tool_call",
+      "name": "get_lease",
+      "arguments": {
+        "lease_id": "L-1011"
+      },
+      "result": "{\"id\": \"L-1011\", \"tenant\": \"Neha Kulkarni\", \"unit\": \"C-417\", \"start_date\": \"2026-05-22\", \"end_date\": \"2027-05-22\", \"rent\": 19500, \"lease_type\": \"fixed\", \"status\": \"active\"}"
+    },
+    {
+      "t": 12.074,
+      "kind": "llm_call",
+      "step": 1,
+      "model": "openai/gpt-oss-20b",
+      "finish_reason": "tool_calls",
+      "input_tokens": 599,
+      "output_tokens": 90
+    },
+    {
+      "t": 12.08,
+      "kind": "tool_call",
+      "name": "search_clauses",
+      "arguments": {
+        "clause_type": "late_fee",
+        "lease_id": "L-1011"
+      },
+      "result": "{\"results\": [{\"clause_type\": \"late_fee\", \"text\": \"Rent unpaid after the 5th of the month incurs a late fee of 500.\"}]}"
+    },
+    {
+      "t": 19.213,
+      "kind": "llm_call",
+      "step": 2,
+      "model": "openai/gpt-oss-20b",
+      "finish_reason": "tool_calls",
+      "input_tokens": 675,
+      "output_tokens": 375
+    },
+    {
+      "t": 19.238,
+      "kind": "tool_call",
+      "name": "send_notice",
+      "arguments": {
+        "lease_id": "L-1011",
+        "notice_type": "late_rent"
+      },
+      "result": "{\"status\": \"sent\", \"notice_id\": 1, \"lease_id\": \"L-1011\", \"notice_type\": \"late_rent\"}"
+    },
+    {
+      "t": 26.585,
+      "kind": "llm_call",
+      "step": 3,
+      "model": "openai/gpt-oss-20b",
+      "finish_reason": "stop",
+      "input_tokens": 743,
+      "output_tokens": 95
+    },
+    {
+      "t": 26.585,
+      "kind": "final",
+      "answer": "Late fee clause: \u201cRent unpaid after the 5th of the month incurs a late fee of 500.\u201d\n\nLate rent notice has been sent."
+    }
+  ]
+}

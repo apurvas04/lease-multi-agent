@@ -1,0 +1,57 @@
+{
+  "run_id": "484fa7bb",
+  "input": "What is the pet clause in lease L-7777?",
+  "events": [
+    {
+      "t": 3.272,
+      "kind": "llm_call",
+      "step": 0,
+      "model": "openai/gpt-oss-20b",
+      "finish_reason": "tool_calls",
+      "input_tokens": 492,
+      "output_tokens": 72
+    },
+    {
+      "t": 3.279,
+      "kind": "tool_call",
+      "name": "search_clauses",
+      "arguments": {
+        "clause_type": "pet",
+        "lease_id": "L-7777"
+      },
+      "result": "{\"results\": [], \"message\": \"no results\"}"
+    },
+    {
+      "t": 6.327,
+      "kind": "llm_call",
+      "step": 1,
+      "model": "openai/gpt-oss-20b",
+      "finish_reason": "tool_calls",
+      "input_tokens": 542,
+      "output_tokens": 119
+    },
+    {
+      "t": 6.327,
+      "kind": "tool_call",
+      "name": "get_lease",
+      "arguments": {
+        "lease_id": "L-7777"
+      },
+      "result": "{\"error\": \"lease_not_found\", \"lease_id\": \"L-7777\"}"
+    },
+    {
+      "t": 11.22,
+      "kind": "llm_call",
+      "step": 2,
+      "model": "openai/gpt-oss-20b",
+      "finish_reason": "stop",
+      "input_tokens": 590,
+      "output_tokens": 151
+    },
+    {
+      "t": 11.22,
+      "kind": "final",
+      "answer": "I couldn\u2019t locate a lease with the ID **L-7777**. Could you double\u2011check the lease number and let me know if it\u2019s correct?"
+    }
+  ]
+}

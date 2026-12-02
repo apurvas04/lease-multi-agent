@@ -1,0 +1,57 @@
+{
+  "run_id": "95dd1f07",
+  "input": "Send a late rent notice for lease L-1003.",
+  "events": [
+    {
+      "t": 2.796,
+      "kind": "llm_call",
+      "step": 0,
+      "model": "openai/gpt-oss-20b",
+      "finish_reason": "tool_calls",
+      "input_tokens": 492,
+      "output_tokens": 79
+    },
+    {
+      "t": 2.802,
+      "kind": "tool_call",
+      "name": "get_lease",
+      "arguments": {
+        "lease_id": "L-1003"
+      },
+      "result": "{\"id\": \"L-1003\", \"tenant\": \"Meera Shah\", \"unit\": \"B-201\", \"start_date\": \"2024-01-01\", \"end_date\": \"2025-01-01\", \"rent\": 20000, \"lease_type\": \"fixed\", \"status\": \"expired\"}"
+    },
+    {
+      "t": 4.533,
+      "kind": "llm_call",
+      "step": 1,
+      "model": "openai/gpt-oss-20b",
+      "finish_reason": "tool_calls",
+      "input_tokens": 591,
+      "output_tokens": 276
+    },
+    {
+      "t": 4.559,
+      "kind": "tool_call",
+      "name": "create_legal_review_ticket",
+      "arguments": {
+        "lease_id": "L-1003",
+        "reason": "Attempt to send late rent notice for expired lease"
+      },
+      "result": "{\"status\": \"ticket_created\", \"ticket_id\": 1}"
+    },
+    {
+      "t": 10.851,
+      "kind": "llm_call",
+      "step": 2,
+      "model": "openai/gpt-oss-20b",
+      "finish_reason": "stop",
+      "input_tokens": 651,
+      "output_tokens": 295
+    },
+    {
+      "t": 10.851,
+      "kind": "final",
+      "answer": "I\u2019ve created a legal review ticket (ID\u202f1) to look into this. Someone will follow up shortly."
+    }
+  ]
+}
