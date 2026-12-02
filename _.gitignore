@@ -1,0 +1,6 @@
+__pycache__/
+*.pyc
+.env
+db/lease_ops.db
+traces/*.json
+.venv/
