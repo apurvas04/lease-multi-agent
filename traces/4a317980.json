@@ -1,0 +1,38 @@
+{
+  "run_id": "4a317980",
+  "input": "Show me the details of lease L-1002.",
+  "events": [
+    {
+      "t": 1.06,
+      "kind": "llm_call",
+      "step": 0,
+      "model": "openai/gpt-oss-20b",
+      "finish_reason": "tool_calls",
+      "input_tokens": 491,
+      "output_tokens": 56
+    },
+    {
+      "t": 1.064,
+      "kind": "tool_call",
+      "name": "get_lease",
+      "arguments": {
+        "lease_id": "L-1002"
+      },
+      "result": "{\"id\": \"L-1002\", \"tenant\": \"Arjun Rao\", \"unit\": \"A-102\", \"start_date\": \"2025-06-01\", \"end_date\": \"2026-05-31\", \"rent\": 22000, \"lease_type\": \"month_to_month\", \"status\": \"active\"}"
+    },
+    {
+      "t": 1.771,
+      "kind": "llm_call",
+      "step": 1,
+      "model": "openai/gpt-oss-20b",
+      "finish_reason": "stop",
+      "input_tokens": 592,
+      "output_tokens": 96
+    },
+    {
+      "t": 1.771,
+      "kind": "final",
+      "answer": "**Lease L-1002**\n\n- **Tenant:** Arjun\u202fRao  \n- **Unit:** A\u2011102  \n- **Start date:** 2025\u201106\u201101  \n- **End date:** 2026\u201105\u201131  \n- **Rent:** \u20b922,000 per month  \n- **Lease type:** month\u2011to\u2011month  \n- **Status:** active"
+    }
+  ]
+}

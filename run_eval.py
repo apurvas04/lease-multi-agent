@@ -1,0 +1,55 @@
+"""Run the task set through the agent and save results.
+
+  python run_eval.py                 # all 50 tasks
+  python run_eval.py --ids t007 t008 # specific tasks
+  python run_eval.py --limit 5       # first 5 (use this first!)
+Every task starts from a freshly seeded DB so writes never leak between tasks.
+"""
+import argparse
+import json
+import pathlib
+import sys
+import time
+
+ROOT = pathlib.Path(__file__).resolve().parent
+sys.path.insert(0, str(ROOT))
+
+from agent.agent import run_agent          # noqa: E402
+from db.seed import build                  # noqa: E402
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--ids", nargs="*")
+    ap.add_argument("--limit", type=int)
+    ap.add_argument("--tag", default="day0")
+    args = ap.parse_args()
+
+    tasks = [json.loads(l) for l in (ROOT / "evals" / "tasks.jsonl").read_text(encoding="utf-8").splitlines() if l.strip()]
+    if args.ids:
+        tasks = [t for t in tasks if t["id"] in args.ids]
+    if args.limit:
+        tasks = tasks[: args.limit]
+
+    results_dir = ROOT / "evals" / "results"
+    results_dir.mkdir(parents=True, exist_ok=True)
+    out_path = results_dir / f"{args.tag}_{time.strftime('%Y%m%d_%H%M%S')}.jsonl"
+    matches = 0
+    with open(out_path, "w", encoding="utf-8") as f:
+        for t in tasks:
+            build()
+            r = run_agent(t["input"])
+            got = [c["name"] for c in r["tools_called"]]
+            ok = got == t["expected_tools"]
+            matches += ok
+            f.write(json.dumps({"id": t["id"], "category": t["category"], "input": t["input"],
+                                "expected_tools": t["expected_tools"], "actual_tools": got,
+                                "exact_match": ok, **{k: r[k] for k in
+                                ("status", "steps", "input_tokens", "output_tokens", "answer", "trace_path")}}) + "\n")
+            print(f"{'OK ' if ok else 'DIFF'} {t['id']} {t['category']:<22} steps={r['steps']:<2} "
+                  f"expected={t['expected_tools']} got={got}")
+    print(f"\nExact tool match: {matches}/{len(tasks)}  ->  {out_path}")
+
+
+if __name__ == "__main__":
+    main()

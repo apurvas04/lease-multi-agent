@@ -1,0 +1,57 @@
+{
+  "run_id": "7a8b65a7",
+  "input": "Send the renewal notice for lease L-1001.",
+  "events": [
+    {
+      "t": 0.0,
+      "kind": "llm_call",
+      "step": 0,
+      "model": "fake",
+      "stop_reason": "tool_use",
+      "input_tokens": 100,
+      "output_tokens": 20
+    },
+    {
+      "t": 0.003,
+      "kind": "tool_call",
+      "name": "get_lease",
+      "arguments": {
+        "lease_id": "L-1001"
+      },
+      "result": "{\"id\": \"L-1001\", \"tenant\": \"Priya Nair\", \"unit\": \"A-101\", \"start_date\": \"2026-01-01\", \"end_date\": \"2026-12-31\", \"rent\": 18000, \"lease_type\": \"fixed\", \"status\": \"active\"}"
+    },
+    {
+      "t": 0.003,
+      "kind": "llm_call",
+      "step": 1,
+      "model": "fake",
+      "stop_reason": "tool_use",
+      "input_tokens": 100,
+      "output_tokens": 20
+    },
+    {
+      "t": 0.011,
+      "kind": "tool_call",
+      "name": "send_notice",
+      "arguments": {
+        "lease_id": "L-1001",
+        "notice_type": "renewal"
+      },
+      "result": "{\"status\": \"sent\", \"notice_id\": 1, \"lease_id\": \"L-1001\", \"notice_type\": \"renewal\"}"
+    },
+    {
+      "t": 0.011,
+      "kind": "llm_call",
+      "step": 2,
+      "model": "fake",
+      "stop_reason": "end_turn",
+      "input_tokens": 100,
+      "output_tokens": 20
+    },
+    {
+      "t": 0.011,
+      "kind": "final",
+      "answer": "Renewal notice sent."
+    }
+  ]
+}

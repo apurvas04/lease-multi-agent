@@ -1,0 +1,106 @@
+{
+  "run_id": "ad30eefc",
+  "input": "loop",
+  "events": [
+    {
+      "t": 0.0,
+      "kind": "llm_call",
+      "step": 0,
+      "model": "fake",
+      "stop_reason": "tool_use",
+      "input_tokens": 100,
+      "output_tokens": 20
+    },
+    {
+      "t": 0.01,
+      "kind": "tool_call",
+      "name": "search_clauses",
+      "arguments": {
+        "lease_id": "L-1004",
+        "clause_type": "subletting"
+      },
+      "result": "{\"results\": [], \"message\": \"no results\"}"
+    },
+    {
+      "t": 0.01,
+      "kind": "llm_call",
+      "step": 1,
+      "model": "fake",
+      "stop_reason": "tool_use",
+      "input_tokens": 100,
+      "output_tokens": 20
+    },
+    {
+      "t": 0.01,
+      "kind": "tool_call",
+      "name": "search_clauses",
+      "arguments": {
+        "lease_id": "L-1004",
+        "clause_type": "subletting"
+      },
+      "result": "{\"results\": [], \"message\": \"no results\"}"
+    },
+    {
+      "t": 0.01,
+      "kind": "llm_call",
+      "step": 2,
+      "model": "fake",
+      "stop_reason": "tool_use",
+      "input_tokens": 100,
+      "output_tokens": 20
+    },
+    {
+      "t": 0.01,
+      "kind": "tool_call",
+      "name": "search_clauses",
+      "arguments": {
+        "lease_id": "L-1004",
+        "clause_type": "subletting"
+      },
+      "result": "{\"results\": [], \"message\": \"no results\"}"
+    },
+    {
+      "t": 0.01,
+      "kind": "llm_call",
+      "step": 3,
+      "model": "fake",
+      "stop_reason": "tool_use",
+      "input_tokens": 100,
+      "output_tokens": 20
+    },
+    {
+      "t": 0.016,
+      "kind": "tool_call",
+      "name": "search_clauses",
+      "arguments": {
+        "lease_id": "L-1004",
+        "clause_type": "subletting"
+      },
+      "result": "{\"results\": [], \"message\": \"no results\"}"
+    },
+    {
+      "t": 0.016,
+      "kind": "llm_call",
+      "step": 4,
+      "model": "fake",
+      "stop_reason": "tool_use",
+      "input_tokens": 100,
+      "output_tokens": 20
+    },
+    {
+      "t": 0.016,
+      "kind": "tool_call",
+      "name": "search_clauses",
+      "arguments": {
+        "lease_id": "L-1004",
+        "clause_type": "subletting"
+      },
+      "result": "{\"results\": [], \"message\": \"no results\"}"
+    },
+    {
+      "t": 0.016,
+      "kind": "safety_cap",
+      "steps": 5
+    }
+  ]
+}
