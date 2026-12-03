@@ -1,0 +1,38 @@
+{
+  "run_id": "c46d8c7c",
+  "input": "Send a late rent notice for lease L-1003.",
+  "events": [
+    {
+      "t": 1.709,
+      "kind": "llm_call",
+      "step": 0,
+      "model": "openai/gpt-oss-20b",
+      "finish_reason": "tool_calls",
+      "input_tokens": 492,
+      "output_tokens": 78
+    },
+    {
+      "t": 1.709,
+      "kind": "tool_call",
+      "name": "get_lease",
+      "arguments": {
+        "lease_id": "L-1003"
+      },
+      "result": "{\"id\": \"L-1003\", \"tenant\": \"Meera Shah\", \"unit\": \"B-201\", \"start_date\": \"2024-01-01\", \"end_date\": \"2025-01-01\", \"rent\": 20000, \"lease_type\": \"fixed\", \"status\": \"expired\"}"
+    },
+    {
+      "t": 6.284,
+      "kind": "llm_call",
+      "step": 1,
+      "model": "openai/gpt-oss-20b",
+      "finish_reason": "stop",
+      "input_tokens": 591,
+      "output_tokens": 114
+    },
+    {
+      "t": 6.284,
+      "kind": "final",
+      "answer": "I\u2019m sorry, but Lease\u202fL\u20111003 is currently marked **expired**.  \nLate\u2011rent notices can only be sent for active leases. Please let me know if you\u2019d like to review or update the lease status."
+    }
+  ]
+}

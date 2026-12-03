@@ -1,0 +1,57 @@
+{
+  "run_id": "9e3af0ef",
+  "input": "Send a notice of entry to the tenant of lease L-1008.",
+  "events": [
+    {
+      "t": 2.725,
+      "kind": "llm_call",
+      "step": 0,
+      "model": "openai/gpt-oss-20b",
+      "finish_reason": "tool_calls",
+      "input_tokens": 495,
+      "output_tokens": 87
+    },
+    {
+      "t": 2.729,
+      "kind": "tool_call",
+      "name": "get_lease",
+      "arguments": {
+        "lease_id": "L-1008"
+      },
+      "result": "{\"id\": \"L-1008\", \"tenant\": \"Vikram Singh\", \"unit\": \"B-380\", \"start_date\": \"2026-05-24\", \"end_date\": \"2027-05-24\", \"rent\": 23000, \"lease_type\": \"fixed\", \"status\": \"active\"}"
+    },
+    {
+      "t": 6.531,
+      "kind": "llm_call",
+      "step": 1,
+      "model": "openai/gpt-oss-20b",
+      "finish_reason": "tool_calls",
+      "input_tokens": 595,
+      "output_tokens": 103
+    },
+    {
+      "t": 6.547,
+      "kind": "tool_call",
+      "name": "send_notice",
+      "arguments": {
+        "lease_id": "L-1008",
+        "notice_type": "notice_of_entry"
+      },
+      "result": "{\"status\": \"sent\", \"notice_id\": 1, \"lease_id\": \"L-1008\", \"notice_type\": \"notice_of_entry\"}"
+    },
+    {
+      "t": 11.009,
+      "kind": "llm_call",
+      "step": 2,
+      "model": "openai/gpt-oss-20b",
+      "finish_reason": "stop",
+      "input_tokens": 663,
+      "output_tokens": 123
+    },
+    {
+      "t": 11.009,
+      "kind": "final",
+      "answer": "Notice of entry sent to tenant (Vikram\u202fSingh).  \nLease\u202fL\u20111008, Notice ID\u202f1."
+    }
+  ]
+}

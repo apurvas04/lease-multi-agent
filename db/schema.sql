@@ -30,5 +30,8 @@ CREATE TABLE review_tickets (
   lease_id TEXT,
   reason TEXT NOT NULL,
   created_at TEXT NOT NULL,
-  status TEXT NOT NULL DEFAULT 'open'
+  status TEXT NOT NULL DEFAULT 'open',
+  source TEXT NOT NULL DEFAULT 'agent',   -- 'agent' (LLM asked) or 'guard' (auto-escalation)
+  trace_path TEXT,
+  transcript TEXT
 );

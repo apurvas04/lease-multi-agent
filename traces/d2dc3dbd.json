@@ -1,0 +1,38 @@
+{
+  "run_id": "d2dc3dbd",
+  "input": "Is lease L-1015 still active?",
+  "events": [
+    {
+      "t": 0.925,
+      "kind": "llm_call",
+      "step": 0,
+      "model": "openai/gpt-oss-20b",
+      "finish_reason": "tool_calls",
+      "input_tokens": 489,
+      "output_tokens": 56
+    },
+    {
+      "t": 0.927,
+      "kind": "tool_call",
+      "name": "get_lease",
+      "arguments": {
+        "lease_id": "L-1015"
+      },
+      "result": "{\"id\": \"L-1015\", \"tenant\": \"Lakshmi Menon\", \"unit\": \"C-306\", \"start_date\": \"2026-01-09\", \"end_date\": \"2027-01-09\", \"rent\": 19500, \"lease_type\": \"fixed\", \"status\": \"active\"}"
+    },
+    {
+      "t": 3.381,
+      "kind": "llm_call",
+      "step": 1,
+      "model": "openai/gpt-oss-20b",
+      "finish_reason": "stop",
+      "input_tokens": 589,
+      "output_tokens": 33
+    },
+    {
+      "t": 3.381,
+      "kind": "final",
+      "answer": "Lease L-1015 is still active."
+    }
+  ]
+}

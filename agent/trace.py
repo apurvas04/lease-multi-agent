@@ -18,6 +18,9 @@ class Tracer:
     def log(self, kind: str, **data):
         self.events.append({"t": round(time.time() - self._t0, 3), "kind": kind, **data})
 
+    def path(self, folder: pathlib.Path | None = None) -> str:
+        return str((pathlib.Path(folder) if folder else TRACE_DIR) / f"{self.run_id}.json")
+
     def save(self, folder: pathlib.Path | None = None) -> str:
         folder = pathlib.Path(folder) if folder else TRACE_DIR
         folder.mkdir(parents=True, exist_ok=True)

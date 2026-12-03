@@ -1,0 +1,57 @@
+{
+  "run_id": "10b6ea62",
+  "input": "Send the renewal notice for L-1003.",
+  "events": [
+    {
+      "t": 4.68,
+      "kind": "llm_call",
+      "step": 0,
+      "model": "openai/gpt-oss-20b",
+      "finish_reason": "tool_calls",
+      "input_tokens": 490,
+      "output_tokens": 58
+    },
+    {
+      "t": 4.68,
+      "kind": "tool_call",
+      "name": "get_lease",
+      "arguments": {
+        "lease_id": "L-1003"
+      },
+      "result": "{\"id\": \"L-1003\", \"tenant\": \"Meera Shah\", \"unit\": \"B-201\", \"start_date\": \"2024-01-01\", \"end_date\": \"2025-01-01\", \"rent\": 20000, \"lease_type\": \"fixed\", \"status\": \"expired\"}"
+    },
+    {
+      "t": 6.47,
+      "kind": "llm_call",
+      "step": 1,
+      "model": "openai/gpt-oss-20b",
+      "finish_reason": "tool_calls",
+      "input_tokens": 589,
+      "output_tokens": 497
+    },
+    {
+      "t": 6.486,
+      "kind": "tool_call",
+      "name": "create_legal_review_ticket",
+      "arguments": {
+        "lease_id": "L-1003",
+        "reason": "User requests renewal notice for expired lease"
+      },
+      "result": "{\"status\": \"ticket_created\", \"ticket_id\": 1}"
+    },
+    {
+      "t": 15.908,
+      "kind": "llm_call",
+      "step": 2,
+      "model": "openai/gpt-oss-20b",
+      "finish_reason": "stop",
+      "input_tokens": 647,
+      "output_tokens": 378
+    },
+    {
+      "t": 15.908,
+      "kind": "final",
+      "answer": "Your request has been logged. A legal review ticket (ID\u00a01) has been created, and someone will follow up shortly."
+    }
+  ]
+}

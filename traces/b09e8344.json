@@ -1,0 +1,39 @@
+{
+  "run_id": "b09e8344",
+  "input": "Can I break the lease of L-1006 without penalty?",
+  "events": [
+    {
+      "t": 2.511,
+      "kind": "llm_call",
+      "step": 0,
+      "model": "openai/gpt-oss-20b",
+      "finish_reason": "tool_calls",
+      "input_tokens": 493,
+      "output_tokens": 178
+    },
+    {
+      "t": 2.515,
+      "kind": "tool_call",
+      "name": "search_clauses",
+      "arguments": {
+        "clause_type": "termination",
+        "lease_id": "L-1006"
+      },
+      "result": "{\"results\": [{\"clause_type\": \"termination\", \"text\": \"Either party may terminate this lease with 30 days' written notice.\"}]}"
+    },
+    {
+      "t": 8.377,
+      "kind": "llm_call",
+      "step": 1,
+      "model": "openai/gpt-oss-20b",
+      "finish_reason": "stop",
+      "input_tokens": 563,
+      "output_tokens": 165
+    },
+    {
+      "t": 8.377,
+      "kind": "final",
+      "answer": "**Termination Clause for Lease L-1006**\n\n> \u201cEither party may terminate this lease with 30 days' written notice.\u201d"
+    }
+  ]
+}

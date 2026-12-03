@@ -1,0 +1,39 @@
+{
+  "run_id": "282c4d96",
+  "input": "Summarize the termination terms of lease L-1005.",
+  "events": [
+    {
+      "t": 2.711,
+      "kind": "llm_call",
+      "step": 0,
+      "model": "openai/gpt-oss-20b",
+      "finish_reason": "tool_calls",
+      "input_tokens": 493,
+      "output_tokens": 111
+    },
+    {
+      "t": 2.711,
+      "kind": "tool_call",
+      "name": "search_clauses",
+      "arguments": {
+        "clause_type": "termination",
+        "lease_id": "L-1005"
+      },
+      "result": "{\"results\": [{\"clause_type\": \"termination\", \"text\": \"Either party may terminate this lease with 30 days' written notice.\"}, {\"clause_type\": \"termination\", \"text\": \"Either party may terminate this lease with 60 days' written notice.\"}]}"
+    },
+    {
+      "t": 6.479,
+      "kind": "llm_call",
+      "step": 1,
+      "model": "openai/gpt-oss-20b",
+      "finish_reason": "stop",
+      "input_tokens": 590,
+      "output_tokens": 281
+    },
+    {
+      "t": 6.479,
+      "kind": "final",
+      "answer": "**Termination clauses for lease L\u20111005**\n\n- \u201cEither party may terminate this lease with 30 days' written notice.\u201d  \n- \u201cEither party may terminate this lease with 60 days' written notice.\u201d"
+    }
+  ]
+}

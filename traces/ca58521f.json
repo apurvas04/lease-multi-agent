@@ -1,0 +1,57 @@
+{
+  "run_id": "ca58521f",
+  "input": "Send a rent increase notice for lease L-1003.",
+  "events": [
+    {
+      "t": 0.371,
+      "kind": "llm_call",
+      "step": 0,
+      "model": "openai/gpt-oss-20b",
+      "finish_reason": "tool_calls",
+      "input_tokens": 492,
+      "output_tokens": 94
+    },
+    {
+      "t": 0.371,
+      "kind": "tool_call",
+      "name": "get_lease",
+      "arguments": {
+        "lease_id": "L-1003"
+      },
+      "result": "{\"id\": \"L-1003\", \"tenant\": \"Meera Shah\", \"unit\": \"B-201\", \"start_date\": \"2024-01-01\", \"end_date\": \"2025-01-01\", \"rent\": 20000, \"lease_type\": \"fixed\", \"status\": \"expired\"}"
+    },
+    {
+      "t": 5.378,
+      "kind": "llm_call",
+      "step": 1,
+      "model": "openai/gpt-oss-20b",
+      "finish_reason": "tool_calls",
+      "input_tokens": 591,
+      "output_tokens": 227
+    },
+    {
+      "t": 5.393,
+      "kind": "tool_call",
+      "name": "create_legal_review_ticket",
+      "arguments": {
+        "lease_id": "L-1003",
+        "reason": "Attempt to send rent increase notice for expired lease"
+      },
+      "result": "{\"status\": \"ticket_created\", \"ticket_id\": 1}"
+    },
+    {
+      "t": 11.17,
+      "kind": "llm_call",
+      "step": 2,
+      "model": "openai/gpt-oss-20b",
+      "finish_reason": "stop",
+      "input_tokens": 651,
+      "output_tokens": 146
+    },
+    {
+      "t": 11.17,
+      "kind": "final",
+      "answer": "I\u2019ve created a legal review ticket for this request (Ticket\u202f#1). The lease you referenced (L\u20111003) is already expired, so a rent\u2011increase notice cannot be sent. A team member will follow up."
+    }
+  ]
+}

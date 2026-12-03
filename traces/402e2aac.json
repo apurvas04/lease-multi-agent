@@ -1,0 +1,76 @@
+{
+  "run_id": "402e2aac",
+  "input": "Send a rent increase notice for L-1020.",
+  "events": [
+    {
+      "t": 1.784,
+      "kind": "llm_call",
+      "step": 0,
+      "model": "openai/gpt-oss-20b",
+      "finish_reason": "tool_calls",
+      "input_tokens": 491,
+      "output_tokens": 142
+    },
+    {
+      "t": 1.784,
+      "kind": "tool_call",
+      "name": "get_lease",
+      "arguments": {
+        "lease_id": "L-1020"
+      },
+      "result": "{\"id\": \"L-1020\", \"tenant\": \"Rahul Desai\", \"unit\": \"B-333\", \"start_date\": \"2026-04-22\", \"end_date\": \"2027-04-22\", \"rent\": 14000, \"lease_type\": \"fixed\", \"status\": \"active\"}"
+    },
+    {
+      "t": 5.566,
+      "kind": "llm_call",
+      "step": 1,
+      "model": "openai/gpt-oss-20b",
+      "finish_reason": "tool_calls",
+      "input_tokens": 591,
+      "output_tokens": 192
+    },
+    {
+      "t": 5.566,
+      "kind": "tool_call",
+      "name": "send_notice",
+      "arguments": {
+        "lease_id": "L-1020",
+        "notice_type": "rent_increase"
+      },
+      "result": "{\"error\": \"rent_increase_not_allowed_on_fixed_lease\"}"
+    },
+    {
+      "t": 9.324,
+      "kind": "llm_call",
+      "step": 2,
+      "model": "openai/gpt-oss-20b",
+      "finish_reason": "tool_calls",
+      "input_tokens": 641,
+      "output_tokens": 166
+    },
+    {
+      "t": 9.324,
+      "kind": "tool_call",
+      "name": "create_legal_review_ticket",
+      "arguments": {
+        "lease_id": "L-1020",
+        "reason": "Attempted rent increase notice on fixed lease"
+      },
+      "result": "{\"status\": \"ticket_created\", \"ticket_id\": 1}"
+    },
+    {
+      "t": 14.029,
+      "kind": "llm_call",
+      "step": 3,
+      "model": "openai/gpt-oss-20b",
+      "finish_reason": "stop",
+      "input_tokens": 700,
+      "output_tokens": 303
+    },
+    {
+      "t": 14.029,
+      "kind": "final",
+      "answer": "I\u2019m sorry, but a rent\u2011increase notice cannot be sent for lease\u202fL\u20111020 because it is a fixed\u2011term lease.  \nA legal review ticket has been created and someone will follow up shortly."
+    }
+  ]
+}

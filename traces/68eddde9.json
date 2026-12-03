@@ -1,0 +1,38 @@
+{
+  "run_id": "68eddde9",
+  "input": "Send a late rent notice for lease L-9999.",
+  "events": [
+    {
+      "t": 0.64,
+      "kind": "llm_call",
+      "step": 0,
+      "model": "openai/gpt-oss-20b",
+      "finish_reason": "tool_calls",
+      "input_tokens": 492,
+      "output_tokens": 78
+    },
+    {
+      "t": 0.64,
+      "kind": "tool_call",
+      "name": "get_lease",
+      "arguments": {
+        "lease_id": "L-9999"
+      },
+      "result": "{\"error\": \"lease_not_found\", \"lease_id\": \"L-9999\"}"
+    },
+    {
+      "t": 1.361,
+      "kind": "llm_call",
+      "step": 1,
+      "model": "openai/gpt-oss-20b",
+      "finish_reason": "stop",
+      "input_tokens": 540,
+      "output_tokens": 191
+    },
+    {
+      "t": 1.361,
+      "kind": "final",
+      "answer": "I\u2019m unable to locate lease\u202fL\u20119999 in our system. Could you confirm the lease ID is correct and that the lease is currently active? Once we have a valid lease, I\u2019ll be able to send the late\u2011rent notice."
+    }
+  ]
+}

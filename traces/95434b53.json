@@ -1,0 +1,20 @@
+{
+  "run_id": "95434b53",
+  "input": "Send a notice to Priya Nair.",
+  "events": [
+    {
+      "t": 2.777,
+      "kind": "llm_call",
+      "step": 0,
+      "model": "openai/gpt-oss-20b",
+      "finish_reason": "stop",
+      "input_tokens": 489,
+      "output_tokens": 96
+    },
+    {
+      "t": 2.777,
+      "kind": "final",
+      "answer": "I need a bit more detail to proceed. Could you provide the lease ID (e.g., L-1001) and the type of notice you\u2019d like to send (renewal, rent_increase, notice_of_entry, or late_rent)?"
+    }
+  ]
+}

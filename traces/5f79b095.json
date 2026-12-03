@@ -1,0 +1,39 @@
+{
+  "run_id": "5f79b095",
+  "input": "How much notice must the landlord give before entering the unit in L-1008?",
+  "events": [
+    {
+      "t": 0.625,
+      "kind": "llm_call",
+      "step": 0,
+      "model": "openai/gpt-oss-20b",
+      "finish_reason": "tool_calls",
+      "input_tokens": 497,
+      "output_tokens": 97
+    },
+    {
+      "t": 0.625,
+      "kind": "tool_call",
+      "name": "search_clauses",
+      "arguments": {
+        "clause_type": "entry",
+        "lease_id": "L-1008"
+      },
+      "result": "{\"results\": [{\"clause_type\": \"entry\", \"text\": \"Landlord may enter the unit with 48 hours' notice for repairs or inspection.\"}]}"
+    },
+    {
+      "t": 5.289,
+      "kind": "llm_call",
+      "step": 1,
+      "model": "openai/gpt-oss-20b",
+      "finish_reason": "stop",
+      "input_tokens": 570,
+      "output_tokens": 91
+    },
+    {
+      "t": 5.289,
+      "kind": "final",
+      "answer": "The lease states:  \n**\u201cLandlord may enter the unit with 48 hours' notice for repairs or inspection.\u201d**"
+    }
+  ]
+}

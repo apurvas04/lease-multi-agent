@@ -1,0 +1,76 @@
+{
+  "run_id": "d44b9340",
+  "input": "Check the pet clause for L-1013 and then send a notice of entry.",
+  "events": [
+    {
+      "t": 0.715,
+      "kind": "llm_call",
+      "step": 0,
+      "model": "openai/gpt-oss-20b",
+      "finish_reason": "tool_calls",
+      "input_tokens": 497,
+      "output_tokens": 182
+    },
+    {
+      "t": 0.715,
+      "kind": "tool_call",
+      "name": "get_lease",
+      "arguments": {
+        "lease_id": "L-1013"
+      },
+      "result": "{\"id\": \"L-1013\", \"tenant\": \"Isha Verma\", \"unit\": \"C-282\", \"start_date\": \"2026-02-11\", \"end_date\": \"2027-02-11\", \"rent\": 17000, \"lease_type\": \"fixed\", \"status\": \"active\"}"
+    },
+    {
+      "t": 5.289,
+      "kind": "llm_call",
+      "step": 1,
+      "model": "openai/gpt-oss-20b",
+      "finish_reason": "tool_calls",
+      "input_tokens": 597,
+      "output_tokens": 49
+    },
+    {
+      "t": 5.305,
+      "kind": "tool_call",
+      "name": "search_clauses",
+      "arguments": {
+        "clause_type": "pet",
+        "lease_id": "L-1013"
+      },
+      "result": "{\"results\": [{\"clause_type\": \"pet\", \"text\": \"Pets are allowed only with written landlord approval and a deposit of 5000.\"}]}"
+    },
+    {
+      "t": 9.856,
+      "kind": "llm_call",
+      "step": 2,
+      "model": "openai/gpt-oss-20b",
+      "finish_reason": "tool_calls",
+      "input_tokens": 669,
+      "output_tokens": 78
+    },
+    {
+      "t": 9.872,
+      "kind": "tool_call",
+      "name": "send_notice",
+      "arguments": {
+        "lease_id": "L-1013",
+        "notice_type": "notice_of_entry"
+      },
+      "result": "{\"status\": \"sent\", \"notice_id\": 1, \"lease_id\": \"L-1013\", \"notice_type\": \"notice_of_entry\"}"
+    },
+    {
+      "t": 13.74,
+      "kind": "llm_call",
+      "step": 3,
+      "model": "openai/gpt-oss-20b",
+      "finish_reason": "stop",
+      "input_tokens": 737,
+      "output_tokens": 303
+    },
+    {
+      "t": 13.74,
+      "kind": "final",
+      "answer": "Pets are allowed only with written landlord approval and a deposit of 5000.  \n\nNotice of entry has been sent to the tenant."
+    }
+  ]
+}

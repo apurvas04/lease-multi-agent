@@ -1,0 +1,51 @@
+{
+  "run_id": "e931a4a2",
+  "input": "pricey",
+  "events": [
+    {
+      "t": 0.0,
+      "kind": "llm_call",
+      "step": 0,
+      "model": "fake",
+      "finish_reason": "tool_calls",
+      "input_tokens": 100,
+      "output_tokens": 20
+    },
+    {
+      "t": 0.0,
+      "kind": "tool_call",
+      "name": "search_clauses",
+      "arguments": {
+        "lease_id": "L-1001",
+        "clause_type": "pet"
+      },
+      "result": "{\"results\": [{\"clause_type\": \"pet\", \"text\": \"Pets are allowed only with written landlord approval and a deposit of 5000.\"}]}"
+    },
+    {
+      "t": 0.0,
+      "kind": "llm_call",
+      "step": 1,
+      "model": "fake",
+      "finish_reason": "tool_calls",
+      "input_tokens": 100,
+      "output_tokens": 20
+    },
+    {
+      "t": 0.012,
+      "kind": "tool_call",
+      "name": "search_clauses",
+      "arguments": {
+        "lease_id": "L-1002",
+        "clause_type": "pet"
+      },
+      "result": "{\"results\": [{\"clause_type\": \"pet\", \"text\": \"Pets are allowed only with written landlord approval and a deposit of 5000.\"}]}"
+    },
+    {
+      "t": 0.03,
+      "kind": "escalated",
+      "code": "budget",
+      "detail": "cost $0.000027 reached the budget of $0.000020",
+      "ticket_id": 1
+    }
+  ]
+}

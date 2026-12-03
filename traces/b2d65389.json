@@ -1,0 +1,76 @@
+{
+  "run_id": "b2d65389",
+  "input": "Send a rent increase notice to the tenant in L-1001.",
+  "events": [
+    {
+      "t": 5.053,
+      "kind": "llm_call",
+      "step": 0,
+      "model": "openai/gpt-oss-20b",
+      "finish_reason": "tool_calls",
+      "input_tokens": 494,
+      "output_tokens": 304
+    },
+    {
+      "t": 5.053,
+      "kind": "tool_call",
+      "name": "get_lease",
+      "arguments": {
+        "lease_id": "L-1001"
+      },
+      "result": "{\"id\": \"L-1001\", \"tenant\": \"Priya Nair\", \"unit\": \"A-101\", \"start_date\": \"2026-01-01\", \"end_date\": \"2026-12-31\", \"rent\": 18000, \"lease_type\": \"fixed\", \"status\": \"active\"}"
+    },
+    {
+      "t": 8.804,
+      "kind": "llm_call",
+      "step": 1,
+      "model": "openai/gpt-oss-20b",
+      "finish_reason": "tool_calls",
+      "input_tokens": 594,
+      "output_tokens": 93
+    },
+    {
+      "t": 8.806,
+      "kind": "tool_call",
+      "name": "send_notice",
+      "arguments": {
+        "lease_id": "L-1001",
+        "notice_type": "rent_increase"
+      },
+      "result": "{\"error\": \"rent_increase_not_allowed_on_fixed_lease\"}"
+    },
+    {
+      "t": 14.91,
+      "kind": "llm_call",
+      "step": 2,
+      "model": "openai/gpt-oss-20b",
+      "finish_reason": "tool_calls",
+      "input_tokens": 644,
+      "output_tokens": 311
+    },
+    {
+      "t": 14.94,
+      "kind": "tool_call",
+      "name": "create_legal_review_ticket",
+      "arguments": {
+        "lease_id": "L-1001",
+        "reason": "rent_increase_not_allowed_on_fixed_lease"
+      },
+      "result": "{\"status\": \"ticket_created\", \"ticket_id\": 1}"
+    },
+    {
+      "t": 22.539,
+      "kind": "llm_call",
+      "step": 3,
+      "model": "openai/gpt-oss-20b",
+      "finish_reason": "stop",
+      "input_tokens": 704,
+      "output_tokens": 175
+    },
+    {
+      "t": 22.539,
+      "kind": "final",
+      "answer": "I\u2019m sorry, a rent increase notice cannot be sent for a fixed\u2011term lease.  \nI\u2019ve created a legal\u2011review ticket for you (ticket #1)."
+    }
+  ]
+}

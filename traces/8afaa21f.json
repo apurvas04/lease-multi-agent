@@ -1,0 +1,39 @@
+{
+  "run_id": "8afaa21f",
+  "input": "What is the late fee clause in lease L-1001?",
+  "events": [
+    {
+      "t": 1.111,
+      "kind": "llm_call",
+      "step": 0,
+      "model": "openai/gpt-oss-20b",
+      "finish_reason": "tool_calls",
+      "input_tokens": 493,
+      "output_tokens": 121
+    },
+    {
+      "t": 1.113,
+      "kind": "tool_call",
+      "name": "search_clauses",
+      "arguments": {
+        "clause_type": "late_fee",
+        "lease_id": "L-1001"
+      },
+      "result": "{\"results\": [{\"clause_type\": \"late_fee\", \"text\": \"Rent unpaid after the 5th of the month incurs a late fee of 500.\"}]}"
+    },
+    {
+      "t": 1.657,
+      "kind": "llm_call",
+      "step": 1,
+      "model": "openai/gpt-oss-20b",
+      "finish_reason": "stop",
+      "input_tokens": 569,
+      "output_tokens": 55
+    },
+    {
+      "t": 1.657,
+      "kind": "final",
+      "answer": "Rent unpaid after the 5th of the month incurs a late fee of 500."
+    }
+  ]
+}

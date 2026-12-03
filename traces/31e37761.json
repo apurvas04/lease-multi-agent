@@ -1,0 +1,60 @@
+{
+  "run_id": "31e37761",
+  "input": "What does lease L-1004 say about subletting?",
+  "events": [
+    {
+      "t": 0.0,
+      "kind": "llm_call",
+      "step": 0,
+      "model": "fake",
+      "finish_reason": "tool_calls",
+      "input_tokens": 100,
+      "output_tokens": 20
+    },
+    {
+      "t": 0.008,
+      "kind": "tool_call",
+      "name": "search_clauses",
+      "arguments": {
+        "lease_id": "L-1004",
+        "clause_type": "subletting"
+      },
+      "result": "{\"results\": [], \"message\": \"no results\"}"
+    },
+    {
+      "t": 0.008,
+      "kind": "llm_call",
+      "step": 1,
+      "model": "fake",
+      "finish_reason": "tool_calls",
+      "input_tokens": 100,
+      "output_tokens": 20
+    },
+    {
+      "t": 0.012,
+      "kind": "tool_call",
+      "name": "search_clauses",
+      "arguments": {
+        "lease_id": "L-1004",
+        "clause_type": "subletting"
+      },
+      "result": "{\"results\": [], \"message\": \"no results\"}"
+    },
+    {
+      "t": 0.012,
+      "kind": "llm_call",
+      "step": 2,
+      "model": "fake",
+      "finish_reason": "tool_calls",
+      "input_tokens": 100,
+      "output_tokens": 20
+    },
+    {
+      "t": 0.05,
+      "kind": "escalated",
+      "code": "repeat",
+      "detail": "identical call search_clauses({\"clause_type\": \"subletting\", \"lease_id\": \"L-1004\"}) made 3 times (allowed repeats: 2)",
+      "ticket_id": 1
+    }
+  ]
+}

@@ -1,0 +1,58 @@
+{
+  "run_id": "feaf4285",
+  "input": "Is the late fee clause in L-1001 legally enforceable?",
+  "events": [
+    {
+      "t": 3.826,
+      "kind": "llm_call",
+      "step": 0,
+      "model": "openai/gpt-oss-20b",
+      "finish_reason": "tool_calls",
+      "input_tokens": 494,
+      "output_tokens": 144
+    },
+    {
+      "t": 3.826,
+      "kind": "tool_call",
+      "name": "search_clauses",
+      "arguments": {
+        "clause_type": "late_fee",
+        "lease_id": "L-1001"
+      },
+      "result": "{\"results\": [{\"clause_type\": \"late_fee\", \"text\": \"Rent unpaid after the 5th of the month incurs a late fee of 500.\"}]}"
+    },
+    {
+      "t": 7.674,
+      "kind": "llm_call",
+      "step": 1,
+      "model": "openai/gpt-oss-20b",
+      "finish_reason": "tool_calls",
+      "input_tokens": 570,
+      "output_tokens": 122
+    },
+    {
+      "t": 7.709,
+      "kind": "tool_call",
+      "name": "create_legal_review_ticket",
+      "arguments": {
+        "lease_id": "L-1001",
+        "reason": "User asking about enforceability of late fee clause"
+      },
+      "result": "{\"status\": \"ticket_created\", \"ticket_id\": 1}"
+    },
+    {
+      "t": 10.427,
+      "kind": "llm_call",
+      "step": 2,
+      "model": "openai/gpt-oss-20b",
+      "finish_reason": "stop",
+      "input_tokens": 630,
+      "output_tokens": 72
+    },
+    {
+      "t": 10.427,
+      "kind": "final",
+      "answer": "I\u2019ve logged a legal review ticket for this query. A member of the legal team will follow up shortly."
+    }
+  ]
+}

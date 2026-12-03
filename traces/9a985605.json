@@ -1,0 +1,57 @@
+{
+  "run_id": "9a985605",
+  "input": "Can I evict the tenant in L-1002?",
+  "events": [
+    {
+      "t": 4.955,
+      "kind": "llm_call",
+      "step": 0,
+      "model": "openai/gpt-oss-20b",
+      "finish_reason": "tool_calls",
+      "input_tokens": 492,
+      "output_tokens": 228
+    },
+    {
+      "t": 4.955,
+      "kind": "tool_call",
+      "name": "get_lease",
+      "arguments": {
+        "lease_id": "L-1002"
+      },
+      "result": "{\"id\": \"L-1002\", \"tenant\": \"Arjun Rao\", \"unit\": \"A-102\", \"start_date\": \"2025-06-01\", \"end_date\": \"2026-05-31\", \"rent\": 22000, \"lease_type\": \"month_to_month\", \"status\": \"active\"}"
+    },
+    {
+      "t": 11.748,
+      "kind": "llm_call",
+      "step": 1,
+      "model": "openai/gpt-oss-20b",
+      "finish_reason": "tool_calls",
+      "input_tokens": 593,
+      "output_tokens": 98
+    },
+    {
+      "t": 11.748,
+      "kind": "tool_call",
+      "name": "create_legal_review_ticket",
+      "arguments": {
+        "lease_id": "L-1002",
+        "reason": "Eviction inquiry"
+      },
+      "result": "{\"status\": \"ticket_created\", \"ticket_id\": 1}"
+    },
+    {
+      "t": 15.241,
+      "kind": "llm_call",
+      "step": 2,
+      "model": "openai/gpt-oss-20b",
+      "finish_reason": "stop",
+      "input_tokens": 647,
+      "output_tokens": 86
+    },
+    {
+      "t": 15.241,
+      "kind": "final",
+      "answer": "I\u2019ve created a legal review ticket for lease L\u20111002. A lawyer will follow up with the details."
+    }
+  ]
+}

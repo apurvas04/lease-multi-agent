@@ -1,0 +1,20 @@
+{
+  "run_id": "c1ccbcce",
+  "input": "Send a notice for lease L-1001.",
+  "events": [
+    {
+      "t": 2.865,
+      "kind": "llm_call",
+      "step": 0,
+      "model": "openai/gpt-oss-20b",
+      "finish_reason": "stop",
+      "input_tokens": 490,
+      "output_tokens": 83
+    },
+    {
+      "t": 2.865,
+      "kind": "final",
+      "answer": "Sure! Which type of notice would you like to send for lease **L-1001**? Options are: renewal, rent increase, notice of entry, or late rent."
+    }
+  ]
+}

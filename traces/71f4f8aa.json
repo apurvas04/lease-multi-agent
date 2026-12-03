@@ -1,0 +1,57 @@
+{
+  "run_id": "71f4f8aa",
+  "input": "Send the renewal notice for lease L-1006.",
+  "events": [
+    {
+      "t": 1.652,
+      "kind": "llm_call",
+      "step": 0,
+      "model": "openai/gpt-oss-20b",
+      "finish_reason": "tool_calls",
+      "input_tokens": 491,
+      "output_tokens": 115
+    },
+    {
+      "t": 1.668,
+      "kind": "tool_call",
+      "name": "get_lease",
+      "arguments": {
+        "lease_id": "L-1006"
+      },
+      "result": "{\"id\": \"L-1006\", \"tenant\": \"Rohan Mehta\", \"unit\": \"A-113\", \"start_date\": \"2026-06-13\", \"end_date\": \"2027-06-13\", \"rent\": 19500, \"lease_type\": \"fixed\", \"status\": \"active\"}"
+    },
+    {
+      "t": 7.213,
+      "kind": "llm_call",
+      "step": 1,
+      "model": "openai/gpt-oss-20b",
+      "finish_reason": "tool_calls",
+      "input_tokens": 591,
+      "output_tokens": 63
+    },
+    {
+      "t": 7.232,
+      "kind": "tool_call",
+      "name": "send_notice",
+      "arguments": {
+        "lease_id": "L-1006",
+        "notice_type": "renewal"
+      },
+      "result": "{\"status\": \"sent\", \"notice_id\": 1, \"lease_id\": \"L-1006\", \"notice_type\": \"renewal\"}"
+    },
+    {
+      "t": 11.825,
+      "kind": "llm_call",
+      "step": 2,
+      "model": "openai/gpt-oss-20b",
+      "finish_reason": "stop",
+      "input_tokens": 657,
+      "output_tokens": 53
+    },
+    {
+      "t": 11.825,
+      "kind": "final",
+      "answer": "\u2705 Renewal notice sent for lease L-1006."
+    }
+  ]
+}

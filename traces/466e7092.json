@@ -1,0 +1,58 @@
+{
+  "run_id": "466e7092",
+  "input": "How many days notice does it take to end lease L-1005?",
+  "events": [
+    {
+      "t": 0.732,
+      "kind": "llm_call",
+      "step": 0,
+      "model": "openai/gpt-oss-20b",
+      "finish_reason": "tool_calls",
+      "input_tokens": 495,
+      "output_tokens": 130
+    },
+    {
+      "t": 0.732,
+      "kind": "tool_call",
+      "name": "search_clauses",
+      "arguments": {
+        "clause_type": "termination",
+        "lease_id": "L-1005"
+      },
+      "result": "{\"results\": [{\"clause_type\": \"termination\", \"text\": \"Either party may terminate this lease with 30 days' written notice.\"}, {\"clause_type\": \"termination\", \"text\": \"Either party may terminate this lease with 60 days' written notice.\"}]}"
+    },
+    {
+      "t": 3.522,
+      "kind": "llm_call",
+      "step": 1,
+      "model": "openai/gpt-oss-20b",
+      "finish_reason": "tool_calls",
+      "input_tokens": 592,
+      "output_tokens": 208
+    },
+    {
+      "t": 3.558,
+      "kind": "tool_call",
+      "name": "create_legal_review_ticket",
+      "arguments": {
+        "lease_id": "L-1005",
+        "reason": "Conflicting termination clauses found: 30 days and 60 days. Need review."
+      },
+      "result": "{\"status\": \"ticket_created\", \"ticket_id\": 1}"
+    },
+    {
+      "t": 10.162,
+      "kind": "llm_call",
+      "step": 2,
+      "model": "openai/gpt-oss-20b",
+      "finish_reason": "stop",
+      "input_tokens": 660,
+      "output_tokens": 159
+    },
+    {
+      "t": 10.162,
+      "kind": "final",
+      "answer": "There are two conflicting termination clauses (30\u202fdays and 60\u202fdays). A legal review ticket (ID\u00a01) has been created; someone will follow up shortly."
+    }
+  ]
+}

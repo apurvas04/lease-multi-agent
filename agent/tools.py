@@ -90,6 +90,18 @@ def create_legal_review_ticket(lease_id: str, reason: str) -> dict:
     return {"status": "ticket_created", "ticket_id": tid}
 
 
+def create_escalation_ticket(lease_id, reason: str, trace_path: str, transcript: str) -> dict:
+    """Used by the guards (NOT exposed to the LLM). Carries the trace + conversation."""
+    con = _db()
+    cur = con.execute(
+        "INSERT INTO review_tickets (lease_id, reason, created_at, source, trace_path, transcript) "
+        "VALUES (?,?,?,?,?,?)", (lease_id, reason, _now(), "guard", trace_path, transcript))
+    con.commit()
+    tid = cur.lastrowid
+    con.close()
+    return {"status": "ticket_created", "ticket_id": tid}
+
+
 TOOLS = {f.__name__: f for f in
          (get_lease, search_clauses, send_notice, create_legal_review_ticket)}
 

@@ -1,0 +1,38 @@
+{
+  "run_id": "cc98ef6c",
+  "input": "Who is the tenant in lease L-1006 and what is the rent?",
+  "events": [
+    {
+      "t": 1.715,
+      "kind": "llm_call",
+      "step": 0,
+      "model": "openai/gpt-oss-20b",
+      "finish_reason": "tool_calls",
+      "input_tokens": 496,
+      "output_tokens": 61
+    },
+    {
+      "t": 1.721,
+      "kind": "tool_call",
+      "name": "get_lease",
+      "arguments": {
+        "lease_id": "L-1006"
+      },
+      "result": "{\"id\": \"L-1006\", \"tenant\": \"Rohan Mehta\", \"unit\": \"A-113\", \"start_date\": \"2026-06-13\", \"end_date\": \"2027-06-13\", \"rent\": 19500, \"lease_type\": \"fixed\", \"status\": \"active\"}"
+    },
+    {
+      "t": 5.272,
+      "kind": "llm_call",
+      "step": 1,
+      "model": "openai/gpt-oss-20b",
+      "finish_reason": "stop",
+      "input_tokens": 596,
+      "output_tokens": 42
+    },
+    {
+      "t": 5.272,
+      "kind": "final",
+      "answer": "Tenant: Rohan\u202fMehta  \nRent:\u202f$19,500\u202fper month"
+    }
+  ]
+}
